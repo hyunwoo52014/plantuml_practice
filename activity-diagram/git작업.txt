@@ -1,0 +1,10 @@
+@startuml
+start
+:로컬 폴더의 .git 삭제;
+:git init 실행;
+:git remote add origin [github 저장소 URL] 실행;
+:git add . 실행;
+:git commit -m "초기화 메시지" 실행;
+:git push -u origin main 실행;
+end
+@enduml

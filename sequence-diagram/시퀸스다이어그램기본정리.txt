@@ -1,0 +1,9 @@
+@startuml
+title 예제
+actor1 --> (Usecase1)
+caption 예제1
+newpage
+title 예제
+actor2 --> (Usecase2)
+caption 예제2
+@enduml
