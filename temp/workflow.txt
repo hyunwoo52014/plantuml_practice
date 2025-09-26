@@ -1,0 +1,32 @@
+@startuml
+title 작업흐름
+participant main as main
+participant dev as dev
+participant work_branch as wb
+
+
+main -> dev : git checkout -b dev
+dev -> wb : git checout -b work_branch
+	group 반복작업 [개발 완료 시점까지]
+	wb -> dev : git pull origin dev
+	wb -> wb : 작업물 add, commit 진행
+	wb -> dev : pull request
+	dev -> wb : merge pull request
+	end
+	note right
+	0. 반복 작업 영역 내의 내용을 숙지해주세요.(work_branch는 개인 작업 브랜치로 작업자가 직접 명명한 것입니다.)
+	1. 매일 아침에 dev에서 pull하기 (다른 작업자 작업믈 동기화)
+	2. commit 양식은 자유롭게, 본인이 알아 볼 수 있고 설명할 수 있으면 문제 없습니다.
+	3. pull request 또한 자유롭게 하셔도 됩니다. 현재 모두 협업자 위치라 해당 repository의 권한이 전부 있으므로
+	본인이 pull request 올리고 github repository 페이지에서 merge pull request가 됩니다.
+	3. 다만 충돌시, 상호합의간에 코드를 수정하여 conflict 해결 한 뒤, 다시 pull request 해주세요.
+	4. main과 dev의 rebase는 지양해주세요.
+	5. 자신의 branch는 상관 없으나 dev에 rebase가 필요하면 말씀해 주시고 dev에서 main을 제외한 다른
+	브랜치에 merge는 지양하되 필요하면 따로 말씀 안하시고 해도 됩니다.
+	6. 위 방식으로 dev에 이력을 계속 남길 수 있습니다.
+	end note
+dev -> main : pull request
+main -> dev : merge pull request
+
+caption 브랜치간 작업 순서
+@enduml

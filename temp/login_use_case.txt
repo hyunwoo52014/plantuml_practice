@@ -1,0 +1,27 @@
+@startuml
+skinparam actorStyle awesome
+left to right direction
+
+:일반 사용자: as user
+(로그인 페이지 접속) as loginPage
+(소셜 로그인 요청) as socialLogin
+(소셜 로그인 정보 제출)as socialLoginDone
+(일반로그인 요청) as nomalLogin
+(아이디/비밀번호 기입) as nomalLoginDone
+(회원 가입) as resigterMember
+(회원 가입 완료) as registerMemberDone
+(메인페이지 접속) as mainPage
+
+user --> loginPage
+loginPage--> socialLogin
+loginPage--> nomalLogin
+loginPage--> resigterMember
+
+resigterMember --> registerMemberDone
+socialLogin --> socialLoginDone
+nomalLogin --> nomalLoginDone
+
+registerMemberDone --> loginPage
+socialLoginDone --> mainPage
+nomalLoginDone --> mainPage
+@enduml

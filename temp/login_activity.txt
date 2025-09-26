@@ -1,0 +1,18 @@
+@startuml
+title 일반로그인
+|화면|
+start
+:로그인 페이지;
+:아이디 비밀번호 기입;
+:서버로 정보 송신\n(axios);
+|서버|
+:서버로 정보 수신\n(controller);
+:DB에서 아이디\n 비밀번호 조회;
+if(검증) then (실패) 
+|화면|
+:로그인 실패 알림;
+stop
+else (성공)
+:메인화면 이동;
+end
+@enduml
